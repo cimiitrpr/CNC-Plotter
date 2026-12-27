@@ -1,0 +1,80 @@
+name: CNC Plotter
+board: ESP32
+
+stepping:
+  engine: RMT
+  idle_ms: 255
+  pulse_us: 10
+  dir_delay_us: 10
+  disable_delay_us: 0
+  segments: 12
+
+kinematics:
+  Cartesian:
+
+axes:
+  shared_stepper_disable_pin: NO_PIN
+  homing_runs: 1
+
+  # --- X AXIS (330 mm Envelope with Soft Limits) ---
+  x:
+    steps_per_mm: 40.000
+    max_rate_mm_per_min: 4500.000
+    acceleration_mm_per_sec2: 180.000
+    max_travel_mm: 330.000
+    soft_limits: true
+    motor0:
+      limit_neg_pin: NO_PIN
+      limit_pos_pin: NO_PIN
+      limit_all_pin: NO_PIN
+      hard_limits: false
+      pulloff_mm: 1.000
+      standard_stepper:
+        step_pin: gpio.14
+        direction_pin: gpio.27
+
+  # --- Y AXIS (330 mm Envelope with Soft Limits) ---
+  y:
+    steps_per_mm: 40.000
+    max_rate_mm_per_min: 4500.000
+    acceleration_mm_per_sec2: 180.000
+    max_travel_mm: 330.000
+    soft_limits: true
+    motor0:
+      limit_neg_pin: NO_PIN
+      limit_pos_pin: NO_PIN
+      limit_all_pin: NO_PIN
+      hard_limits: false
+      pulloff_mm: 1.000
+      standard_stepper:
+        step_pin: gpio.12
+        direction_pin: gpio.13
+
+  # --- SERVO 1: PEN UP / DOWN MECHANISM ---
+  z:
+    steps_per_mm: 1.000
+    max_rate_mm_per_min: 5000.000
+    acceleration_mm_per_sec2: 250.000
+    max_travel_mm: 5.000
+    soft_limits: false
+    motor0:
+      rc_servo:
+        pwm_hz: 50
+        output_pin: gpio.25
+        min_pulse_us: 1000
+        max_pulse_us: 2000
+        deenergize: false
+
+# --- SERVO 2: PEN LOCK / UNLOCK CLAMP ---
+rc_servo:
+  pwm_hz: 50
+  output_pin: gpio.26
+  min_pulse_us: 500       # 0 degrees: Unlocked clamp position
+  max_pulse_us: 2500      # 180 degrees: Locked clamp position
+  speed_map: 0=0% 180=100%
+
+arc_tolerance_mm: 0.002
+junction_deviation_mm: 0.010
+verbose_errors: true
+report_inches: false
+planner_blocks: 16
