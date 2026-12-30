@@ -35,15 +35,3 @@ FluidNC configuration for the ESP32-based 2D CNC Pen Plotter:
 
 - `gcode/messi image g code.txt` — Inkscape `gcodetools` output (~18,378 lines, 1,239 paths, X: `0–262.1 mm`, Y: `0–286.8 mm`, Z: `-4.0` to `-0.125 mm`, F: `1000–2000 mm/min`).
 
-## Uploading to the CIM Club GitHub Repository
-
-To get proper GitHub contributor credit, make sure your commits use the email address linked to your GitHub account:
-
-```bash
-git config user.name "Your Name"
-git config user.email "your-github-email@example.com"
-```
-
-Then either:
-- **Via Git CLI / GitHub Desktop:** Clone the CIM Club repo, copy these files into your assigned folder, `git add .`, `git commit -m "Organize FluidNC instructions and update config and G-code"`, and `git push` (or open a Pull Request).
-- **Via GitHub Web UI:** Open the repo → **Add file** → **Upload files** → drag this folder's contents in → commit to a branch / `main`.
